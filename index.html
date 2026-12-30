@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e7c86">
+<title>كويز تمريضولوجي — 191 سؤال</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    background:#eef3f5;color:#12232b;line-height:1.55;
+    min-height:100dvh;display:flex;justify-content:center;
+    padding:14px 12px 28px;
+  }
+  #app{width:100%;max-width:640px}
+  .hidden{display:none !important}
+  .card{background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 6px 22px rgba(16,42,52,.09)}
+
+  /* start */
+  #start .logo{display:flex;justify-content:center;margin:4px 0 8px}
+  #start .logo svg{width:56px;height:56px;display:block}
+  .facts .dot{width:9px;height:9px;border-radius:99px;background:#0e7c86;flex:0 0 9px;margin-top:9px}
+  h1{font-size:26px;margin:6px 0 4px;text-align:center;color:#0e7c86;letter-spacing:0}
+  .sub{text-align:center;color:#5b7280;font-size:16px;margin:0 0 18px}
+  .facts{list-style:none;margin:0 0 22px;padding:0}
+  .facts li{display:flex;gap:10px;align-items:flex-start;font-size:17px;padding:9px 0;border-bottom:1px dashed #e2eaee}
+  .facts li:last-child{border-bottom:0}
+  .btn{
+    display:block;width:100%;border:0;border-radius:14px;padding:18px 16px;
+    font-size:20px;font-weight:700;font-family:inherit;cursor:pointer;
+    background:#0e7c86;color:#fff;touch-action:manipulation;
+  }
+  .btn:active{transform:translateY(1px);background:#0b6b74}
+  .btn.ghost{background:#fff;color:#0e7c86;border:2px solid #0e7c86}
+  .note{text-align:center;color:#7b8f99;font-size:14px;margin:14px 4px 0}
+
+  /* quiz header */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:15px;color:#5b7280}
+  .top b{color:#12232b;font-size:16px}
+  .track{height:8px;background:#dbe6ea;border-radius:99px;overflow:hidden;margin-bottom:14px}
+  #pbar{height:100%;width:0;background:#0e7c86;border-radius:99px;transition:width .25s ease}
+
+  .timerrow{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .tnum{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;color:#0e7c86;min-width:42px;text-align:center}
+  .tbarwrap{flex:1;height:12px;background:#dbe6ea;border-radius:99px;overflow:hidden}
+  #bar{height:100%;width:100%;background:#0e7c86;border-radius:99px}
+
+  .sec{font-size:13px;color:#8aa0aa;margin-bottom:6px;letter-spacing:.2px;direction:ltr;text-align:left}
+  #stem{font-size:20px;font-weight:600;line-height:1.5;margin:0 0 18px;direction:ltr;text-align:left}
+  #stem.ar{direction:rtl;text-align:right}
+
+  #opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:block;width:100%;text-align:left;font-family:inherit;font-size:17px;line-height:1.5;
+    background:#f7fafb;border:2px solid #dde8ec;border-radius:14px;padding:15px 16px;
+    color:#12232b;cursor:pointer;touch-action:manipulation;
+  }
+  .opt .opt-text{display:block;direction:ltr;text-align:left}
+  .opt .opt-text.ar{direction:rtl;text-align:right}
+  .opt:active{background:#eef4f6}
+  .opt.locked{cursor:default}
+  .opt.correct{background:#e7f7ec;border-color:#16a34a;color:#14532d;font-weight:600}
+  .opt.wrong{background:#fdecec;border-color:#dc2626;color:#7f1d1d}
+  .opt.dim{opacity:.62}
+
+  .fb{margin-top:14px;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:600}
+  .fb.ok{background:#e7f7ec;color:#14532d;border:1px solid #b6e6c5}
+  .fb.no{background:#fdecec;color:#7f1d1d;border:1px solid #f5c2c2}
+  .fb .ans{display:block;margin-top:6px;font-weight:500;direction:ltr;text-align:left;font-size:15px}
+  .fb .ans.ar{direction:rtl;text-align:right}
+
+  #nextBtn{margin-top:14px}
+
+  /* end */
+  .scorebox{text-align:center;padding:6px 0 4px}
+  .scorebig{font-size:46px;font-weight:800;color:#0e7c86;line-height:1.1;font-variant-numeric:tabular-nums}
+  .scoreof{font-size:16px;color:#5b7280;margin-top:2px}
+  .pct{font-size:20px;font-weight:700;margin-top:10px}
+  .verdict{font-size:17px;color:#41565f;margin-top:8px}
+  .wronghead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 8px;font-weight:700;font-size:17px}
+  .wronghead span{color:#b91c1c;font-size:15px;font-weight:600}
+  #wrongList{max-height:48vh;overflow:auto;-webkit-overflow-scrolling:touch;border-top:1px solid #e6eef1}
+  #wrongList::after{content:'';display:block;position:sticky;bottom:0;height:20px;background:linear-gradient(to top,#fff,rgba(255,255,255,0));pointer-events:none}
+  .witem{padding:13px 2px;border-bottom:1px solid #eef3f5}
+  .wnum{font-size:13px;color:#8aa0aa;margin-bottom:3px}
+  .wstem{font-size:16px;font-weight:600;direction:ltr;text-align:left;margin-bottom:6px}
+  .wstem.ar{direction:rtl;text-align:right}
+  .wline{font-size:15px;margin-top:3px}
+  .wline.y{color:#b91c1c}
+  .wline.c{color:#15803d}
+  .wline span{display:inline-block;vertical-align:top;max-width:100%;direction:ltr;text-align:left}
+  .wline.ar span{direction:rtl;text-align:right}
+  .empty{text-align:center;padding:26px 6px;font-size:18px;color:#15803d;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <section id="start" class="card">
+    <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#0e7c86"/><path d="M28 16h8v12h12v8H36v12h-8V36H16v-8h12z" fill="#ffffff"/></svg></div>
+    <h1>كويز تمريضولوجي</h1>
+    <p class="sub">191 سؤال — اختيار من متعدد و صح/خطأ</p>
+    <ul class="facts">
+      <li><span class="dot"></span><span>30 ثانية لكل سؤال، ولو الوقت خلص بيتحسب غلط وينتقل لوحده</span></li>
+      <li><span class="dot"></span><span>ترتيب الأسئلة والاختيارات بيتقلب من أول وجديد كل مرة</span></li>
+      <li><span class="dot"></span><span>تصحيح فوري بعد كل سؤال، والصح بيظهر على طول</span></li>
+      <li><span class="dot"></span><span>في الآخر: نتيجتك من 191 وكل الأسئلة اللي غلطت فيها</span></li>
+    </ul>
+    <button class="btn" id="startBtn" type="button">ابدأ الكويز</button>
+    <p class="note">بيشتغل من غير نت — افتحه في أي متصفح على تليفونك.</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <div class="top">
+        <div>سؤال <b id="progress">1 / 191</b></div>
+        <div>صح: <b id="scoreNow">0</b></div>
+      </div>
+      <div class="track"><div id="pbar"></div></div>
+      <div class="timerrow">
+        <div class="tnum" id="secs">30</div>
+        <div class="tbarwrap"><div id="bar"></div></div>
+      </div>
+      <div class="sec" id="sec"></div>
+      <h2 id="stem"></h2>
+      <div id="opts"></div>
+      <div id="fb" class="fb hidden"></div>
+      <button class="btn hidden" id="nextBtn" type="button">التالي ←</button>
+    </div>
+  </section>
+
+  <section id="end" class="hidden">
+    <div class="card">
+      <div class="scorebox">
+        <div class="scorebig" id="endScore">0</div>
+        <div class="scoreof">من <span id="endTotal">191</span> سؤال</div>
+        <div class="pct" id="endPct">0%</div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <div class="wronghead">الأسئلة اللي غلطت فيها <span id="wrongCount">0</span></div>
+      <div id="wrongList"></div>
+      <div style="margin-top:16px"><button class="btn" id="againBtn" type="button">ابدأ من جديد (ترتيب جديد)</button></div>
+    </div>
+  </section>
+
+</div>
+<script>
+var DATA = [{"n":1,"s":"WHO defines mental health as:","sec":"Mental Health","o":["Absence of illness","State of balance between individual and surrounding world","Ability to work only","Absence of stress"],"c":1},{"n":2,"s":"A mentally healthy person:","sec":"Mental Health","o":["Cannot cope with life","Has satisfying relationships","Cannot make decisions","Is overwhelmed by emotions"],"c":1},{"n":3,"s":"Which is a misconception about mental illness?","sec":"Mental Health","o":["Mental illness is transmitted by touching the patient","It has biological causes","It can be treated","It affects behavior"],"c":0},{"n":4,"s":"Mental health and illness as continuum means:","sec":"Mental Health","o":["Either healthy or ill","Degrees between ideal health and severe illness","Incurable","Never changes"],"c":1},{"n":5,"s":"A biological factor for mental illness is:","sec":"Mental Health","o":["Poverty","Genetic defects and neurotransmitter dysfunction","Discrimination","Poor parenting"],"c":1},{"n":6,"s":"A psychological factor is:","sec":"Mental Health","o":["Chromosomal mutation","Maternal deprivation and abuse in childhood","Unemployment","Endocrinal abnormality"],"c":1},{"n":7,"s":"A social factor is:","sec":"Mental Health","o":["Brain injury","Poverty and unemployment","Genetic defect","Distorted identity"],"c":1},{"n":8,"s":"Positive attitude toward self means:","sec":"Mental Health","o":["Knowing talents and limitations and accepting self","Denying faults","Depending on others","Avoiding reality"],"c":0},{"n":9,"s":"Autonomy means:","sec":"Mental Health","o":["Independent and make own decisions","Tolerate frustration","Perceive reality","Solve problems"],"c":0},{"n":10,"s":"Perception of reality means:","sec":"Mental Health","o":["Distinguish fact from fantasy","Plan for future","Tolerate tension","Master environment"],"c":0},{"n":11,"s":"Voluntary admission means:","sec":"Legal Issues","o":["Patient seeks help and accepts treatment","Patient refuses treatment","Patient is a threat to others","Admission by court"],"c":0},{"n":12,"s":"Involuntary admission is indicated when:","sec":"Legal Issues","o":["Patient seeks help","Patient is a threat to self or others and refuses treatment","Patient wants discharge","Patient is cooperative"],"c":1},{"n":13,"s":"In voluntary admission, discharge is initiated by:","sec":"Legal Issues","o":["Court","Patient by written request","Hospital only","Police"],"c":1},{"n":14,"s":"In involuntary admission:","sec":"Legal Issues","o":["Patient can request discharge himself","Patient cannot request discharge, hospital or court decides","Patient retains full freedom","Patient goes home anytime"],"c":1},{"n":15,"s":"Informed consent includes:","sec":"Legal Issues","o":["Access to information, competence, freedom to choose","Forcing the patient","Hiding side effects","Treatment without explanation"],"c":0},{"n":16,"s":"Confidentiality means:","sec":"Legal Issues","o":["Share secrets","Not reveal information without consent","Publish patient name","Leave records open"],"c":1},{"n":17,"s":"Exception to confidentiality is:","sec":"Legal Issues","o":["Patient intends to harm someone else - Tarasoff rule","Patient is happy","Patient is sleeping","Patient asks for food"],"c":0},{"n":18,"s":"Seclusion and restraint should be used:","sec":"Legal Issues","o":["For punishment","Only for rational indication and safety","For all patients","For fun"],"c":1},{"n":19,"s":"Least restrictive setting means:","sec":"Legal Issues","o":["Most restriction","Treatment with least restriction possible","No treatment","Lock patient always"],"c":1},{"n":20,"s":"Community Treatment Order is:","sec":"Legal Issues","o":["Alternative to involuntary hospitalization, treatment in community","Prison order","No treatment","ECT order Classification"],"c":0},{"n":21,"s":"Classification in psychiatry is based mainly on:","sec":"Legal Issues","o":["Etiology only","Symptoms","Blood test","X-ray"],"c":1},{"n":22,"s":"Purpose of classification is:","sec":"Legal Issues","o":["Comprehension, communication, control of data","Confuse doctors","Increase cost","Punish patient"],"c":0},{"n":23,"s":"Psychotic disorders include:","sec":"Legal Issues","o":["Anxiety","Schizophrenia","Phobia","OCD"],"c":1},{"n":24,"s":"Mood disorders include:","sec":"Legal Issues","o":["Schizophrenia only","Depressive and bipolar disorders","Personality disorders only","Sleep disorders only"],"c":1},{"n":25,"s":"Psychosis means:","sec":"Legal Issues","o":["Loss of contact with reality","Reality oriented","Acceptable behavior","Effective coping"],"c":0},{"n":26,"s":"Neurosis means:","sec":"Legal Issues","o":["Delusions","Out of reality","Reality oriented, uses coping to decrease anxiety","Disintegration of personality"],"c":2},{"n":27,"s":"Acute organic disorder example:","sec":"Legal Issues","o":["Dementia","Delirium","Schizophrenia","Phobia"],"c":1},{"n":28,"s":"Insidious organic disorder example:","sec":"Legal Issues","o":["Delirium","Dementia","Anxiety","Depression"],"c":1},{"n":29,"s":"Anxiety disorders are:","sec":"Legal Issues","o":["Psychotic disorders","Wide category with anxiety as common feature","Only in children","Caused by bacteria"],"c":1},{"n":30,"s":"Personality disorders onset:","sec":"Legal Issues","o":["Late adolescence or early adulthood, pervasive","Old age only","Childhood only","After 80 years"],"c":0},{"n":31,"s":"Father of psychoanalysis:","sec":"Conceptual Models","o":["Pavlov","Freud","Skinner","Maslow"],"c":1},{"n":32,"s":"Id works by:","sec":"Conceptual Models","o":["Reality principle","Pleasure principle","Moral principle","Logic principle"],"c":1},{"n":33,"s":"Ego works by:","sec":"Conceptual Models","o":["Pleasure principle","Reality principle","Moral principle","Unconscious only"],"c":1},{"n":34,"s":"Superego represents:","sec":"Conceptual Models","o":["Pleasure","Conscience and moral component","Reality","Hunger"],"c":1},{"n":35,"s":"Transferring own feelings to another person is:","sec":"Conceptual Models","o":["Denial","Projection","Regression","Sublimation"],"c":1},{"n":36,"s":"Student fails and says \"Exam was difficult\":","sec":"Conceptual Models","o":["Rationalization","Denial","Displacement","Repression"],"c":0},{"n":37,"s":"Denial is:","sec":"Conceptual Models","o":["Refusing to accept reality","Blaming others","Returning to childhood","Channeling to acceptable activity"],"c":0},{"n":38,"s":"Classical conditioning was developed by:","sec":"Conceptual Models","o":["Freud","Pavlov","Maslow","Peplau"],"c":1},{"n":39,"s":"Key concept in operant conditioning:","sec":"Conceptual Models","o":["Reinforcement","Dream","Unconscious","Superego"],"c":0},{"n":40,"s":"Highest need in Maslow hierarchy:","sec":"Conceptual Models","o":["Hunger","Safety","Self-actualization","Sleep"],"c":2},{"n":41,"s":"Main neurotransmitter in schizophrenia:","sec":"Schizophrenia","o":["Serotonin","Dopamine","GABA","Acetylcholine"],"c":1},{"n":42,"s":"Positive symptoms are:","sec":"Schizophrenia","o":["Flat affect","Delusions and hallucinations","Poor grooming","Lack of motivation"],"c":1},{"n":43,"s":"Negative symptoms are:","sec":"Schizophrenia","o":["Hallucinations","Delusions","Flat affect, avolition, social withdrawal","Disorganized speech"],"c":2},{"n":44,"s":"Patient says \"My thoughts are broadcasted\":","sec":"Schizophrenia","o":["Persecution","Reference","Thought broadcasting","Hallucination"],"c":2},{"n":45,"s":"Priority diagnosis for patient refusing food due to poisoned delusion:","sec":"Schizophrenia","o":["Sleep","Impaired nutrition less than body requirements","Isolation","Communication"],"c":1},{"n":46,"s":"Best intervention for auditory hallucinations:","sec":"Schizophrenia","o":["Agree with voices","Tell patient voices are not real, engage in reality activities","Leave patient alone","Argue with patient"],"c":1},{"n":47,"s":"Prevalence of schizophrenia:","sec":"Schizophrenia","o":["10%","About 1%","20%","50%"],"c":1},{"n":48,"s":"Peak onset for men:","sec":"Schizophrenia","o":["5-10 years","15-25 years","50-60 years","70-80 years"],"c":1},{"n":49,"s":"Primary medical treatment for schizophrenia:","sec":"Schizophrenia","o":["ECT only","Antipsychotic medications","Antibiotics","Vitamins"],"c":1},{"n":50,"s":"Nursing intervention for delusional patient:","sec":"Schizophrenia","o":["Argue and deny belief","Convey acceptance, do not argue, build trust","Laugh at patient","Whisper in front of patient"],"c":1},{"n":51,"s":"Bipolar disorder is characterized by:","sec":"Mood Disorders - Depression + Bipolar","o":["Only depression","Episodes of mania and depression","Only mania","Only anxiety"],"c":1},{"n":52,"s":"Manic signs:","sec":"Mood Disorders - Depression + Bipolar","o":["Decreased need for sleep, talkativeness, hyperactivity","Hypersomnia","Withdrawal","Sadness"],"c":0},{"n":53,"s":"Depressive signs:","sec":"Mood Disorders - Depression + Bipolar","o":["Grandiosity","Depressed mood, loss of interest, low energy","Flight of ideas","Excessive spending"],"c":1},{"n":54,"s":"Priority for suicidal patient:","sec":"Mood Disorders - Depression + Bipolar","o":["Leave alone","Ensure safety, remove dangerous objects, continuous observation","Discuss future plans","Encourage sleep"],"c":1},{"n":55,"s":"Core of mania:","sec":"Mood Disorders - Depression + Bipolar","o":["Sadness","Subjective sense of well-being with increased activity","Fear","Confusion"],"c":1},{"n":56,"s":"Manic patient may have:","sec":"Mood Disorders - Depression + Bipolar","o":["Grandiose delusions","No symptoms","Only sadness","Only fear"],"c":0},{"n":57,"s":"First-line drug for acute mania:","sec":"Mood Disorders - Depression + Bipolar","o":["Antibiotic","Lithium","Insulin","Vitamin"],"c":1},{"n":58,"s":"In depression, there is:","sec":"Mood Disorders - Depression + Bipolar","o":["Increase in norepinephrine","Decrease in norepinephrine and serotonin","No role of neurotransmitters","Only dopamine increase"],"c":1},{"n":59,"s":"ECT is first-line for:","sec":"Mood Disorders - Depression + Bipolar","o":["Mild anxiety","Severe depression with suicidal intent not responding to drugs","Phobia","Mild insomnia"],"c":1},{"n":60,"s":"Hypomania is:","sec":"Mood Disorders - Depression + Bipolar","o":["Same as mania but milder, briefer, no psychotic symptoms, no impairment","More severe than mania","Only depression","Schizophrenia"],"c":0},{"n":61,"s":"Mental illness can be contracted by eating with a mentally ill patient.","sec":"Mental Health","o":["True","False"],"c":1},{"n":62,"s":"All mentally ill patients are violent and dangerous.","sec":"Mental Health","o":["True","False"],"c":1},{"n":63,"s":"Mental health is a state of well-being, coping with normal stresses.","sec":"Mental Health","o":["True","False"],"c":0},{"n":64,"s":"Biological factors have no role in mental illness.","sec":"Mental Health","o":["True","False"],"c":1},{"n":65,"s":"Poverty and discrimination are social factors.","sec":"Mental Health","o":["True","False"],"c":0},{"n":66,"s":"A mentally healthy person accepts responsibilities and makes realistic goals.","sec":"Mental Health","o":["True","False"],"c":0},{"n":67,"s":"In psychosis, the patient is in touch with reality.","sec":"Mental Health","o":["True","False"],"c":1},{"n":68,"s":"In neurosis, the patient has delusions and hallucinations.","sec":"Mental Health","o":["True","False"],"c":1},{"n":69,"s":"Mental health and illness are a continuum.","sec":"Mental Health","o":["True","False"],"c":0},{"n":70,"s":"Medications for mental illness always change personality and cause addiction.","sec":"Mental Health","o":["True","False"],"c":1},{"n":71,"s":"In voluntary admission, the patient retains civil rights.","sec":"Legal Issues","o":["True","False"],"c":0},{"n":72,"s":"In involuntary admission, the patient can request discharge himself.","sec":"Legal Issues","o":["True","False"],"c":1},{"n":73,"s":"Informed consent can be written or verbal.","sec":"Legal Issues","o":["True","False"],"c":0},{"n":74,"s":"Confidentiality should be maintained except when the patient intends to harm others.","sec":"Legal Issues","o":["True","False"],"c":0},{"n":75,"s":"Seclusion should be used for punishment.","sec":"Legal Issues","o":["True","False"],"c":1},{"n":76,"s":"A patient can be treated in emergency without consent if he is a threat to self or others.","sec":"Legal Issues","o":["True","False"],"c":0},{"n":77,"s":"Voluntary admission requires a written request by the patient.","sec":"Legal Issues","o":["True","False"],"c":0},{"n":78,"s":"Involuntary admission is also called commitment.","sec":"Legal Issues","o":["True","False"],"c":0},{"n":79,"s":"The nurse should explain admission procedures and rights to patient and family.","sec":"Legal Issues","o":["True","False"],"c":0},{"n":80,"s":"Patient records are legal documents.","sec":"Legal Issues","o":["True","False"],"c":0},{"n":81,"s":"Classification helps comprehension, communication and control of data.","sec":"Classification","o":["True","False"],"c":0},{"n":82,"s":"Psychiatric disorders are classified mainly by symptoms.","sec":"Classification","o":["True","False"],"c":0},{"n":83,"s":"Schizophrenia is a psychotic disorder.","sec":"Classification","o":["True","False"],"c":0},{"n":84,"s":"Bipolar disorder is a mood disorder.","sec":"Classification","o":["True","False"],"c":0},{"n":85,"s":"Neurosis patient loses touch with reality.","sec":"Classification","o":["True","False"],"c":1},{"n":86,"s":"Psychosis patient has insight into illness.","sec":"Classification","o":["True","False"],"c":1},{"n":87,"s":"Delirium is an acute organic disorder.","sec":"Classification","o":["True","False"],"c":0},{"n":88,"s":"Dementia is a chronic organic disorder with insidious onset.","sec":"Classification","o":["True","False"],"c":0},{"n":89,"s":"Classification helps predict course and prognosis.","sec":"Classification","o":["True","False"],"c":0},{"n":90,"s":"Panic disorder is an anxiety disorder.","sec":"Classification","o":["True","False"],"c":0},{"n":91,"s":"Freud is the father of psychoanalysis.","sec":"Conceptual Models","o":["True","False"],"c":0},{"n":92,"s":"Id seeks pleasure and immediate gratification.","sec":"Conceptual Models","o":["True","False"],"c":0},{"n":93,"s":"Ego works by reality principle.","sec":"Conceptual Models","o":["True","False"],"c":0},{"n":94,"s":"Superego represents conscience.","sec":"Conceptual Models","o":["True","False"],"c":0},{"n":95,"s":"Projection is blaming others for own unacceptable feelings.","sec":"Conceptual Models","o":["True","False"],"c":0},{"n":96,"s":"Denial is refusing to accept reality.","sec":"Conceptual Models","o":["True","False"],"c":0},{"n":97,"s":"Pavlov developed classical conditioning.","sec":"Conceptual Models","o":["True","False"],"c":0},{"n":98,"s":"Reinforcement increases the chance behavior will recur.","sec":"Conceptual Models","o":["True","False"],"c":0},{"n":99,"s":"Maslow hierarchy starts with physiological needs then safety.","sec":"Conceptual Models","o":["True","False"],"c":0},{"n":100,"s":"Self-actualization is the lowest need in Maslow.","sec":"Conceptual Models","o":["True","False"],"c":1},{"n":101,"s":"Schizophrenia is a disturbance in thought, perception and behavior.","sec":"Schizophrenia","o":["True","False"],"c":0},{"n":102,"s":"Auditory hallucinations are common in schizophrenia.","sec":"Schizophrenia","o":["True","False"],"c":0},{"n":103,"s":"Negative symptoms include delusions.","sec":"Schizophrenia","o":["True","False"],"c":1},{"n":104,"s":"Social withdrawal is a negative symptom.","sec":"Schizophrenia","o":["True","False"],"c":0},{"n":105,"s":"The nurse should argue with a delusional patient.","sec":"Schizophrenia","o":["True","False"],"c":1},{"n":106,"s":"A schizophrenic patient may believe food is poisoned.","sec":"Schizophrenia","o":["True","False"],"c":0},{"n":107,"s":"Dopamine excess is implicated in schizophrenia.","sec":"Schizophrenia","o":["True","False"],"c":0},{"n":108,"s":"Schizophrenia onset is usually in late adolescence or early adulthood.","sec":"Schizophrenia","o":["True","False"],"c":0},{"n":109,"s":"Antipsychotics decrease psychotic symptoms.","sec":"Schizophrenia","o":["True","False"],"c":0},{"n":110,"s":"The patient should be encouraged to discuss hallucinations with acceptance.","sec":"Schizophrenia","o":["True","False"],"c":0},{"n":111,"s":"Bipolar disorder includes only depressive episodes.","sec":"Mood Disorders","o":["True","False"],"c":1},{"n":112,"s":"A manic patient has decreased need for sleep.","sec":"Mood Disorders","o":["True","False"],"c":0},{"n":113,"s":"A manic patient may spend money excessively.","sec":"Mood Disorders","o":["True","False"],"c":0},{"n":114,"s":"A depressed patient has loss of interest and low energy.","sec":"Mood Disorders","o":["True","False"],"c":0},{"n":115,"s":"A depressed patient may have suicidal ideas.","sec":"Mood Disorders","o":["True","False"],"c":0},{"n":116,"s":"The nurse should leave a suicidal patient alone.","sec":"Mood Disorders","o":["True","False"],"c":1},{"n":117,"s":"Lithium is the drug of choice for acute mania and prophylaxis.","sec":"Mood Disorders","o":["True","False"],"c":0},{"n":118,"s":"ECT is effective for severe depression.","sec":"Mood Disorders","o":["True","False"],"c":0},{"n":119,"s":"Hypomania has psychotic symptoms and severe impairment.","sec":"Mood Disorders","o":["True","False"],"c":1},{"n":120,"s":"The nurse should ensure safety and remove dangerous objects for a suicidal patient.","sec":"Mood Disorders","o":["True","False"],"c":0},{"n":121,"s":"Drug abuse is defined a","sec":"Substance Abuse","o":["Using drugs only under medical supervision","Excessive drug use for non-medical reasons affecting physical or mental functioning","Taking prescribed medication correctly","Using vitamins daily"],"c":1},{"n":122,"s":"Which of the following represents the three C's of addiction?","sec":"Substance Abuse","o":["Care, Control, and Cure","Craving, Care, and Consequences","Loss of Control, Consequences, and Compulsive use","Control, Compliance, and Cooperation"],"c":2},{"n":123,"s":"Tolerance means:","sec":"Substance Abuse","o":["The need for a lower dose","The need for an increased dose to achieve the same effect","Complete recovery from addiction","Development of hallucinations"],"c":1},{"n":124,"s":"Psychological dependence is characterized by:","sec":"Substance Abuse","o":["Strong emotional desire to continue drug use","Only physical illness","Complete absence of craving","Permanent unconsciousness"],"c":0},{"n":125,"s":"Withdrawal symptoms occur after:","sec":"Substance Abuse","o":["Starting a new drug","Stopping or significantly reducing regular drug use","Eating a balanced diet","Sleeping for several hours"],"c":1},{"n":126,"s":"Which of the following is a physical warning sign of drug abuse?","sec":"Substance Abuse","o":["Sudden mood swings","Bloodshot eyes","Secretive behavior","Financial problems"],"c":1},{"n":127,"s":"Which of the following is a behavioral warning sign?","sec":"Substance Abuse","o":["Tremors","Slurred speech","Sudden change in friends","Dilated pupils"],"c":2},{"n":128,"s":"According to substance use disorder criteria include at least:","sec":"Substance Abuse","o":["One criterion in 5 years","Two criteria within 12 months","Five criteria in one week","Ten criteria in one month"],"c":1},{"n":129,"s":"Craving refers to:","sec":"Substance Abuse","o":["Fear of treatment","A strong desire or urge to use a substance","Loss of appetite","Physical weakness"],"c":1},{"n":130,"s":"Which of the following is a sociological factor in drug abuse?","sec":"Substance Abuse","o":["Genetic predisposition","Neurotransmitter imbalance","Peer influence","Brain injury"],"c":2},{"n":131,"s":"Drug abuse affects only the individual and not the family","sec":"Substance Abuse","o":["True","False"],"c":1},{"n":132,"s":"Peer influence may contribute to drug abuse","sec":"Substance Abuse","o":["True","False"],"c":0},{"n":133,"s":"Delirium tremens is a complication of alcohol withdrawal","sec":"Substance Abuse","o":["True","False"],"c":0},{"n":134,"s":"Hallucinogens may alter perception and emotions.","sec":"Substance Abuse","o":["True","False"],"c":0},{"n":135,"s":"The mind is composed of three main spheres:","sec":"Symptomatology","o":["Memory, attention, and intelligence","Thought, perception, and consciousness","Cognition, emotion, and behavior","Mood, affect, and insight"],"c":2},{"n":136,"s":"A pervasive and sustained emotion subjectively experienced and reported by the patient is called:","sec":"Symptomatology","o":["Affect","Behavior","Mood","Perception"],"c":2},{"n":137,"s":"A patient speaks rapidly, loudly, and continuously, making interruption difficult. This is:","sec":"Symptomatology","o":["Poverty of speech","Blocking","Pressure of speech","Retardation"],"c":2},{"n":138,"s":"A patient suddenly stops speaking in the middle of a sentence and reports that their mind has gone blank. This is:","sec":"Symptomatology","o":["Echolalia","Blocking","Palilalia","Neologism"],"c":1},{"n":139,"s":"A patient interprets a proverb according to its literal meaning without understanding its underlying message. This is:","sec":"Symptomatology","o":["Abstract thinking","Concrete thinking","Flight of ideas","Circumstantiality"],"c":1},{"n":140,"s":"A patient continuously changes from one idea to another, with rapid connections between ideas. This is:","sec":"Symptomatology","o":["Flight of ideas","Poverty of speech","Blocking","Preservation"],"c":0},{"n":141,"s":"Speech in which words are associated according to their sounds rather than their meanings is called:","sec":"Symptomatology","o":["Neologism","Clang association","Echolalia","Retardation"],"c":1},{"n":142,"s":"Repeating the words or phrases spoken by another person is called:","sec":"Symptomatology","o":["Echolalia","Palilalia","Perseveration","Stereotypy"],"c":0},{"n":143,"s":"A persistent, recurrent thought that causes anxiety and is difficult to eliminate from consciousness is called:","sec":"Symptomatology","o":["Preoccupation","Obsession","Illusion","Hallucination"],"c":1},{"n":144,"s":"Feeling detached from oneself or feeling that one is no longer oneself is called:","sec":"Symptomatology","o":["Derealization","Depersonalization","Disorientation","Confusion"],"c":1},{"n":145,"s":"The experience of feeling that a new situation has happened before is called:","sec":"Symptomatology","o":["Jamais vu","Déjà vu","Confabulation","Hypermnesia"],"c":1},{"n":146,"s":"A patient is excessively sleepy but can be awakened to a normal state of consciousness. This is:","sec":"Symptomatology","o":["Coma","Stupor","Somnolence","Delirium"],"c":2},{"n":147,"s":"A severe reduction in the intensity of emotional expression is called:","sec":"Symptomatology","o":["Flat affect","Blunted affect","Appropriate affect","Inappropriate affect"],"c":1},{"n":148,"s":"The maintenance of a posture imposed by an examiner, with the limb feeling as if it were made of wax, is called:","sec":"Symptomatology","o":["Catalepsy","Waxy flexibility","Echopraxia","Psychomotor agitation"],"c":1},{"n":149,"s":"Thought is a mental activity that can be assessed through the patient's speech.","sec":"Symptomatology","o":["True","False"],"c":0},{"n":150,"s":"A hallucination occurs in the absence of a corresponding external sensory stimulus.","sec":"Symptomatology","o":["True","False"],"c":0},{"n":151,"s":"Confabulation involves filling gaps in memory with imagined or untrue experiences that the patient believes.","sec":"Symptomatology","o":["True","False"],"c":0},{"n":152,"s":"A therapeutic nurse–patient relationship involves:","sec":"Therapeutic Nurse-Patient Relationship","o":["Two friends sharing personal experiences","A professional nurse helping a patient obtain relief","Two people meeting for companionship","A relationship focused on the nurse’s needs"],"c":1},{"n":153,"s":"One of the main goals of the therapeutic relationship is to:","sec":"Therapeutic Nurse-Patient Relationship","o":["Increase patient dependency permanently","Meet the nurse’s personal needs","Help patients relate properly to others","Develop a friendship outside the hospital"],"c":2},{"n":154,"s":"Which type of relationship focuses primarily on friendship and companionship?","sec":"Therapeutic Nurse-Patient Relationship","o":["Therapeutic relationship","Social relationship","Professional relationship","Clinical relationship"],"c":1},{"n":155,"s":"Which of the following is NOT appropriate in a nurse–patient relationship?","sec":"Therapeutic Nurse-Patient Relationship","o":["Maintaining confidentiality","Setting professional boundaries","Developing an intimate relationship","Listening carefully"],"c":2},{"n":156,"s":"Which behavior helps establish trust?","sec":"Therapeutic Nurse-Patient Relationship","o":["Breaking promises","Changing behavior unpredictably","Being consistent and honest","Avoiding communication"],"c":2},{"n":157,"s":"Empathy is the ability to:","sec":"Therapeutic Nurse-Patient Relationship","o":["Feel sorry for the patient and become overinvolved","Understand the patient’s feelings while remaining objective","Ignore the patient’s emotions","Share all personal problems with the patient"],"c":1},{"n":158,"s":"A therapeutic relationship should focus on the patient’s needs rather than the nurse’s needs.","sec":"Therapeutic Nurse-Patient Relationship","o":["True","False"],"c":0},{"n":159,"s":"Acceptance means that the nurse must approve all inappropriate patient behaviors.","sec":"Therapeutic Nurse-Patient Relationship","o":["True","False"],"c":1},{"n":160,"s":"A therapeutic contract may specify the time, place, and length of sessions.","sec":"Therapeutic Nurse-Patient Relationship","o":["True","False"],"c":0},{"n":161,"s":"Transference occurs when the nurse transfers feelings from past relationships onto the patient.","sec":"Therapeutic Nurse-Patient Relationship","o":["True","False"],"c":1},{"n":162,"s":"A patient believes that a minor headache indicates brain cancer. This is most suggestive of:","sec":"Somatoform Disorders","o":["Illness Anxiety Disorder","Conversion Disorder","Factitious Disorder","Malingering"],"c":0},{"n":163,"s":"Which disorder is characterized by loss of voluntary motor function?","sec":"Somatoform Disorders","o":["Pain Disorder","Conversion Disorder","Illness Anxiety Disorder","Factitious Disorder"],"c":1},{"n":164,"s":"La Belle Indifference refers to:","sec":"Somatoform Disorders","o":["Excessive anxiety","Severe depression","Lack of concern about physical symptoms","Fear of death"],"c":2},{"n":165,"s":"A patient develops blindness following severe psychological stress without an identifiable neurological explanation. This is an example of:","sec":"Somatoform Disorders","o":["Conversion Disorder","Malingering","Factitious Disorder","Illness Anxiety Disorder"],"c":0},{"n":166,"s":"The main characteristic of Factitious Disorder is:","sec":"Somatoform Disorders","o":["Unconscious production of symptoms","Intentional production of symptoms","Fear of having a disease","Chronic pain"],"c":1},{"n":167,"s":"Which of the following represents secondary gain?","sec":"Somatoform Disorders","o":["Relief from internal conflict","Reduction of unconscious anxiety","Receiving attention from family","Repression of painful memories"],"c":2},{"n":168,"s":"Somatization refers to expressing psychological distress through physical symptoms.","sec":"Somatoform Disorders","o":["True","False"],"c":0},{"n":169,"s":"Patients with Conversion Disorder always have an identifiable neurological disease.","sec":"Somatoform Disorders","o":["True","False"],"c":1},{"n":170,"s":"The main motivation in Factitious Disorder is to assume the sick role.","sec":"Somatoform Disorders","o":["True","False"],"c":0},{"n":171,"s":"Encouraging patients to express their feelings is an appropriate nursing intervention.","sec":"Somatoform Disorders","o":["True","False"],"c":0},{"n":172,"s":"Mutism means loss of speech","sec":"Somatoform Disorders","o":["True","False"],"c":0},{"n":173,"s":"A generalized anxiety disorder is characterized by:","sec":"Anxiety Disorders","o":["A continuous state of tension, apprehension, and autonomic nervous system arousal","Offensive and unwanted thoughts that persistently preoccupy a person","Hyperactive, wildly optimistic states of emotion","Alternations between extreme hopelessness and unrealistic optimism"],"c":0},{"n":174,"s":"Constant fear that is irrational and caused by a specific object or situation.","sec":"Anxiety Disorders","o":["Specific phobia","OCD","GAD","Conduct disorder"],"c":0},{"n":175,"s":"Sandy is so afraid of spiders and insects that she avoids most outdoor activities and even refuses to go to the basement of her own house alone. Sandy appears to suffer from a(n):","sec":"Anxiety Disorders","o":["Phobia","Bipolar disorder","Dissociative disorder","Obsessive-compulsive disorder"],"c":0},{"n":176,"s":"While he was studying, Ahmed was suddenly overwhelmed by feelings of intense apprehension. For several minutes he felt so agitated that he could not catch his breath. Ahmed was most likely suffering from a:","sec":"Anxiety Disorders","o":["Bipolar disorder","Dissociative disorder","Dysthymic disorder","Panic attack"],"c":3},{"n":177,"s":"All of the following are anxiety disorders EXCEPT","sec":"Anxiety Disorders","o":["agoraphobia","conversion disorder","GAD","panic disorder"],"c":1},{"n":178,"s":"Ali checks light switches, water facets, the stove, and locks doors at least three times before going to bed. This scenario describes which of the following anxiety disorders?","sec":"Anxiety Disorders","o":["Panic disorders","Phobia","Generalized anxiety disorders","Obsessive compulsive disorders"],"c":3},{"n":179,"s":"What anxiety disorder must the patient display at least six of the 18 symptoms to be diagnosed, with the main symptom being excessive worry?","sec":"Anxiety Disorders","o":["Panic disorders","Phobia","Generalized anxiety disorders","Obsessive compulsive disorders","Posttraumatic stress disorders"],"c":2},{"n":180,"s":"Bill is a World War II veteran and is awoken every night by nightmares of events that occur when he was fighting overseas. This describes:","sec":"Anxiety Disorders","o":["Panic disorders","Phobia","Generalized anxiety disorders","Obsessive compulsive disorders","Posttraumatic stress disorders"],"c":4},{"n":181,"s":"Farida is about to write her LPN Liscencing exam and starts sweating profusely, experiences chest pain, increased pulse, nausea, and disorientation. What anxiety disorder is Farida suffering from?","sec":"Anxiety Disorders","o":["Panic disorders","Phobia","Generalized anxiety disorders","Obsessive compulsive disorders","Posttraumatic stress disorders"],"c":0},{"n":182,"s":"Esam experiences restlessness, fatigue, feeling on edge, and frightens very easily with everyday stressors in his life. This describes which anxiety disorder?","sec":"Anxiety Disorders","o":["Panic disorders","Phobia","Generalized anxiety disorders","Obsessive compulsive disorders","Posttraumatic stress disorders"],"c":2},{"n":183,"s":"Which of the following statements BEST illustrates the concept of denial?","sec":"Defense Mechanisms","o":["Joe smelled the smoke, but hoped against hope that there was no fire.","Maurice told Sally that she was obviously misinformed.","Ellen knew her husband was cheating on her, but refused to think about it.","Camden told Lamont that he didn't understand what Lamont was telling him.","Steve told Alice that everyone is entitled to their own opinion."],"c":0},{"n":184,"s":"As a defense mechanism, repression can BEST be thought of as:","sec":"Defense Mechanisms","o":["An unconscious intention to forget painful memories","Refusing to understand complex problems","Refusing to see or admit to the obvious","Blaming others for our own faults"],"c":0},{"n":185,"s":"The ego is controlled by:","sec":"Defense Mechanisms","o":["the pleasure principle","the reality principle","the id","the superego"],"c":1},{"n":186,"s":"Choose the best definition for ego:","sec":"Defense Mechanisms","o":["the psychological component of our personality that is represented by our conscious decision making process","the biological component of our personality driven by instinct","our conscience","the unconscious component of our personality"],"c":0},{"n":187,"s":"A person who failed a class but tells people he got an A is experiencing denial. Why is this an unproductive way of dealing with disappointment?","sec":"Defense Mechanisms","o":["Denial is unproductive because it is a refusal to accept reality.","Denial is unproductive because it places blame for the problem on someone else.","Denial is unproductive because it creates a solution to a problem that does not exist.","Denial is unproductive because the problem is not discussed at all."],"c":0},{"n":188,"s":"A man who yells at his dog when he's upset with his girlfriend is experiencing ______.","sec":"Defense Mechanisms","o":["Denial","Displacement","Substitution","Repression"],"c":1},{"n":189,"s":"Karl, a tax accountant teacher, instructs his students to follow the rules of tax law but later Karl cheats on his taxes.","sec":"Name the Defense Mechanism","o":["Denial","Displacement","Projection","Rationalization","Repression"],"c":0},{"n":190,"s":"The person who does not study says, \"the F grade I got on the test was totally unfair.\"","sec":"Name the Defense Mechanism","o":["Denial","Displacement","Projection","Rationalization","Repression"],"c":3},{"n":191,"s":"\"Cheating on my taxes is no big deal. Everybody does it.\"","sec":"Name the Defense Mechanism","o":["Denial","Displacement","Projection","Rationalization","Repression"],"c":3}];
+var QTIME = 30;
+
+function $(id){return document.getElementById(id);}
+function hasArabic(s){return /[\u0600-\u06FF]/.test(s);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+var run=[], idx=0, score=0, wrong=[], tickId=null, advanceId=null, answered=false, deadline=0, runId=0;
+
+function buildRun(){
+  var out = DATA.map(function(q){
+    var opts = q.o.map(function(t,i){return {t:t, ok:(i===q.c)};});
+    shuffle(opts);
+    return {stem:q.s, sec:q.sec, num:q.n, opts:opts, correct:q.o[q.c]};
+  });
+  return shuffle(out);
+}
+
+function startRun(){
+  runId++;
+  clearInterval(tickId); clearTimeout(advanceId);
+  run = buildRun();
+  idx = 0; score = 0; wrong = [];
+  $('start').classList.add('hidden');
+  $('end').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  render();
+  window.scrollTo(0,0);
+}
+
+function render(){
+  answered = false;
+  clearTimeout(advanceId);
+  var q = run[idx];
+  $('progress').textContent = (idx+1) + ' / ' + run.length;
+  $('scoreNow').textContent = score;
+  $('pbar').style.width = (idx / run.length * 100) + '%';
+  $('sec').textContent = q.sec || '';
+  var stem = $('stem');
+  stem.textContent = q.stem;
+  stem.className = hasArabic(q.stem) ? 'ar' : '';
+
+  var box = $('opts');
+  box.innerHTML = '';
+  q.opts.forEach(function(o, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    var sp = document.createElement('span');
+    sp.className = 'opt-text' + (hasArabic(o.t) ? ' ar' : '');
+    sp.textContent = o.t;
+    b.appendChild(sp);
+    b.addEventListener('click', function(){ choose(i); });
+    box.appendChild(b);
+  });
+
+  var fb = $('fb');
+  fb.className = 'fb hidden';
+  fb.textContent = '';
+  $('nextBtn').classList.add('hidden');
+  startTimer();
+}
+
+function startTimer(){
+  var bar = $('bar'), num = $('secs');
+  deadline = Date.now() + QTIME*1000;
+  bar.style.width = '100%';
+  bar.style.background = '#0e7c86';
+  num.textContent = QTIME;
+  num.style.color = '#0e7c86';
+  clearInterval(tickId);
+  var myRun = runId;
+  tickId = setInterval(function(){
+    if (myRun !== runId) { clearInterval(tickId); return; }
+    var left = deadline - Date.now();
+    if (left < 0) left = 0;
+    bar.style.width = (left/(QTIME*1000)*100) + '%';
+    num.textContent = Math.ceil(left/1000);
+    if (left <= 10000){ bar.style.background = '#dc2626'; num.style.color = '#dc2626'; }
+    else if (left <= 20000){ bar.style.background = '#e08a00'; num.style.color = '#b06d00'; }
+    if (left <= 0){ clearInterval(tickId); timeUp(); }
+  }, 100);
+}
+
+function lockOptions(){
+  var btns = $('opts').querySelectorAll('.opt');
+  for (var i=0;i<btns.length;i++){ btns[i].classList.add('locked'); }
+  return btns;
+}
+
+function choose(i){
+  if (answered) return;
+  answered = true;
+  clearInterval(tickId);
+  var q = run[idx];
+  var btns = lockOptions();
+  var ci = -1;
+  for (var k=0;k<q.opts.length;k++){ if (q.opts[k].ok) ci = k; }
+  btns[ci].classList.add('correct');
+  var ok = q.opts[i].ok;
+  var fb = $('fb');
+  if (ok){
+    score++;
+    $('scoreNow').textContent = score;
+    fb.className = 'fb ok';
+    fb.textContent = 'صح ✓';
+  } else {
+    btns[i].classList.add('wrong');
+    fb.className = 'fb no';
+    fb.textContent = 'غلط ✗';
+    var a = document.createElement('span');
+    a.className = 'ans' + (hasArabic(q.correct) ? ' ar' : '');
+    a.textContent = 'الصح: ' + q.correct;
+    fb.appendChild(a);
+    wrong.push({n: q.num, stem: q.stem, your: q.opts[i].t, correct: q.correct, timeout:false});
+  }
+  $('nextBtn').classList.remove('hidden');
+  advanceId = setTimeout(next, ok ? 1100 : 2500);
+}
+
+function timeUp(){
+  if (answered) return;
+  answered = true;
+  var q = run[idx];
+  var btns = lockOptions();
+  var ci = -1;
+  for (var k=0;k<q.opts.length;k++){ if (q.opts[k].ok) ci = k; }
+  btns[ci].classList.add('correct');
+  var fb = $('fb');
+  fb.className = 'fb no';
+  fb.textContent = 'الوقت خلص';
+  var a = document.createElement('span');
+  a.className = 'ans' + (hasArabic(q.correct) ? ' ar' : '');
+  a.textContent = 'الصح: ' + q.correct;
+  fb.appendChild(a);
+  wrong.push({n: q.num, stem: q.stem, your: null, correct: q.correct, timeout:true});
+  $('nextBtn').classList.remove('hidden');
+  advanceId = setTimeout(next, 2500);
+}
+
+function next(){
+  clearTimeout(advanceId);
+  if (!answered) return;
+  idx++;
+  if (idx >= run.length){ finish(); return; }
+  render();
+}
+
+function finish(){
+  clearInterval(tickId); clearTimeout(advanceId);
+  $('quiz').classList.add('hidden');
+  $('end').classList.remove('hidden');
+  $('endScore').textContent = score;
+  $('endTotal').textContent = run.length;
+  var pct = Math.round(score / run.length * 1000)/10;
+  $('endPct').textContent = pct + '%';
+  var v;
+  if (score === run.length) v = 'كله صح، مفيش ولا غلطة';
+  else if (pct >= 85) v = 'ممتاز';
+  else if (pct >= 70) v = 'كويس، بس فيه كام حاجة ترجعلها';
+  else if (pct >= 50) v = 'محتاج مراجعة';
+  else v = 'راجع المحاضرات تاني وارجع جرب';
+  $('verdict').textContent = v;
+  $('wrongCount').textContent = wrong.length;
+
+  var list = $('wrongList');
+  list.innerHTML = '';
+  if (wrong.length === 0){
+    var e = document.createElement('div');
+    e.className = 'empty';
+    e.textContent = 'مفيش ولا سؤال غلط';
+    list.appendChild(e);
+  } else {
+    wrong.forEach(function(w){
+      var d = document.createElement('div');
+      d.className = 'witem';
+      var n = document.createElement('div'); n.className='wnum'; n.textContent = 'سؤال رقم ' + w.n + ' في الملف';
+      var s = document.createElement('div'); s.className = 'wstem' + (hasArabic(w.stem)?' ar':''); s.textContent = w.stem;
+      var y = document.createElement('div'); y.className = 'wline y' + (hasArabic(w.your||'')?' ar':'');
+      var ys = document.createElement('span'); ys.textContent = w.timeout ? 'إجابتك: الوقت خلص' : ('إجابتك: ' + w.your);
+      y.appendChild(ys);
+      var c = document.createElement('div'); c.className = 'wline c' + (hasArabic(w.correct)?' ar':'');
+      var cs = document.createElement('span'); cs.textContent = 'الصح: ' + w.correct;
+      c.appendChild(cs);
+      d.appendChild(n); d.appendChild(s); d.appendChild(y); d.appendChild(c);
+      list.appendChild(d);
+    });
+  }
+  window.scrollTo(0,0);
+}
+
+$('startBtn').addEventListener('click', startRun);
+$('againBtn').addEventListener('click', startRun);
+$('nextBtn').addEventListener('click', function(){ if (answered) { clearTimeout(advanceId); next(); } });
+</script>
+</body>
+</html>
