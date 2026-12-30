@@ -18,25 +18,32 @@
   .hidden{display:none !important}
   .card{background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 6px 22px rgba(16,42,52,.09)}
 
-  /* start */
   #start .logo{display:flex;justify-content:center;margin:4px 0 8px}
   #start .logo svg{width:56px;height:56px;display:block}
-  .facts .dot{width:9px;height:9px;border-radius:99px;background:#0e7c86;flex:0 0 9px;margin-top:9px}
-  h1{font-size:26px;margin:6px 0 4px;text-align:center;color:#0e7c86;letter-spacing:0}
+  h1{font-size:26px;margin:6px 0 4px;text-align:center;color:#0e7c86}
   .sub{text-align:center;color:#5b7280;font-size:16px;margin:0 0 18px}
-  .facts{list-style:none;margin:0 0 22px;padding:0}
-  .facts li{display:flex;gap:10px;align-items:flex-start;font-size:17px;padding:9px 0;border-bottom:1px dashed #e2eaee}
-  .facts li:last-child{border-bottom:0}
+
+  .field{margin-bottom:16px}
+  .flabel{font-size:14px;color:#5b7280;margin-bottom:8px;font-weight:700}
+  .seg{display:flex;gap:8px}
+  .seg button{
+    flex:1;font-family:inherit;text-align:right;background:#f7fafb;border:2px solid #dde8ec;
+    border-radius:14px;padding:12px;font-size:16px;font-weight:700;color:#12232b;cursor:pointer;line-height:1.3;
+  }
+  .seg button span{display:block;font-size:12.5px;font-weight:500;color:#7b8f99;margin-top:4px}
+  .seg button.on{background:#e7f4f6;border-color:#0e7c86;color:#0b5c64}
+  .seg button.on span{color:#3f7c83}
+
   .btn{
     display:block;width:100%;border:0;border-radius:14px;padding:18px 16px;
     font-size:20px;font-weight:700;font-family:inherit;cursor:pointer;
     background:#0e7c86;color:#fff;touch-action:manipulation;
   }
   .btn:active{transform:translateY(1px);background:#0b6b74}
-  .btn.ghost{background:#fff;color:#0e7c86;border:2px solid #0e7c86}
+  .btn.ghost{background:#fff;color:#0e7c86;border:2px solid #0e7c86;padding:15px 16px;font-size:18px}
+  .btn.small{padding:13px 16px;font-size:16px}
   .note{text-align:center;color:#7b8f99;font-size:14px;margin:14px 4px 0}
 
-  /* quiz header */
   .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:15px;color:#5b7280}
   .top b{color:#12232b;font-size:16px}
   .track{height:8px;background:#dbe6ea;border-radius:99px;overflow:hidden;margin-bottom:14px}
@@ -61,9 +68,9 @@
   .opt .opt-text.ar{direction:rtl;text-align:right}
   .opt:active{background:#eef4f6}
   .opt.locked{cursor:default}
+  .opt.sel{border-color:#0e7c86;background:#e7f4f6}
   .opt.correct{background:#e7f7ec;border-color:#16a34a;color:#14532d;font-weight:600}
   .opt.wrong{background:#fdecec;border-color:#dc2626;color:#7f1d1d}
-  .opt.dim{opacity:.62}
 
   .fb{margin-top:14px;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:600}
   .fb.ok{background:#e7f7ec;color:#14532d;border:1px solid #b6e6c5}
@@ -71,15 +78,23 @@
   .fb .ans{display:block;margin-top:6px;font-weight:500;direction:ltr;text-align:left;font-size:15px}
   .fb .ans.ar{direction:rtl;text-align:right}
 
-  #nextBtn{margin-top:14px}
+  #revealBtn{margin-top:14px}
 
-  /* end */
+  .nav{display:flex;gap:8px;margin-top:14px}
+  .navbtn{
+    flex:1;font-family:inherit;font-size:17px;font-weight:700;padding:14px 6px;border-radius:13px;
+    border:2px solid #dde8ec;background:#f7fafb;color:#12232b;cursor:pointer;touch-action:manipulation;
+  }
+  .navbtn.mid{flex:.85;background:#fff;color:#0e7c86;border-color:#0e7c86}
+  .navbtn:disabled{opacity:.38;cursor:default}
+
   .scorebox{text-align:center;padding:6px 0 4px}
   .scorebig{font-size:46px;font-weight:800;color:#0e7c86;line-height:1.1;font-variant-numeric:tabular-nums}
   .scoreof{font-size:16px;color:#5b7280;margin-top:2px}
   .pct{font-size:20px;font-weight:700;margin-top:10px}
   .verdict{font-size:17px;color:#41565f;margin-top:8px}
-  .wronghead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 8px;font-weight:700;font-size:17px}
+  .statline{font-size:15px;color:#5b7280;margin-top:10px;background:#f4f8fa;border-radius:12px;padding:10px 12px;line-height:1.7}
+  .wronghead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px;font-weight:700;font-size:17px}
   .wronghead span{color:#b91c1c;font-size:15px;font-weight:600}
   #wrongList{max-height:48vh;overflow:auto;-webkit-overflow-scrolling:touch;border-top:1px solid #e6eef1}
   #wrongList::after{content:'';display:block;position:sticky;bottom:0;height:20px;background:linear-gradient(to top,#fff,rgba(255,255,255,0));pointer-events:none}
@@ -93,6 +108,19 @@
   .wline span{display:inline-block;vertical-align:top;max-width:100%;direction:ltr;text-align:left}
   .wline.ar span{direction:rtl;text-align:right}
   .empty{text-align:center;padding:26px 6px;font-size:18px;color:#15803d;font-weight:600}
+
+  .sheet{position:fixed;inset:0;background:rgba(10,30,38,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+  .sheetcard{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:14px 14px 18px;max-height:88vh;display:flex;flex-direction:column}
+  .sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:17px;font-weight:700}
+  .sheethead button{border:0;background:#eef3f5;color:#12232b;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;overflow:auto;padding:2px 2px 10px;flex:1;min-height:120px}
+  .grid button{aspect-ratio:1/1;border-radius:10px;border:2px solid #dde8ec;background:#f7fafb;font-family:inherit;font-size:15px;font-weight:700;color:#12232b;cursor:pointer}
+  .grid button.c{background:#e7f7ec;border-color:#16a34a;color:#14532d}
+  .grid button.w{background:#fdecec;border-color:#dc2626;color:#7f1d1d}
+  .grid button.r{background:#eef4f6;border-color:#9fb6bf;color:#41565f}
+  .grid button.cur{outline:3px solid #0e7c86;outline-offset:1px}
+  .legend{display:flex;gap:14px;font-size:12.5px;color:#7b8f99;margin:2px 2px 10px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-left:5px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -102,24 +130,35 @@
     <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#0e7c86"/><path d="M28 16h8v12h12v8H36v12h-8V36H16v-8h12z" fill="#ffffff"/></svg></div>
     <h1>كويز تمريضولوجي</h1>
     <p class="sub">191 سؤال — اختيار من متعدد و صح/خطأ</p>
-    <ul class="facts">
-      <li><span class="dot"></span><span>30 ثانية لكل سؤال، ولو الوقت خلص بيتحسب غلط وينتقل لوحده</span></li>
-      <li><span class="dot"></span><span>ترتيب الأسئلة والاختيارات بيتقلب من أول وجديد كل مرة</span></li>
-      <li><span class="dot"></span><span>تصحيح فوري بعد كل سؤال، والصح بيظهر على طول</span></li>
-      <li><span class="dot"></span><span>في الآخر: نتيجتك من 191 وكل الأسئلة اللي غلطت فيها</span></li>
-    </ul>
-    <button class="btn" id="startBtn" type="button">ابدأ الكويز</button>
-    <p class="note">بيشتغل من غير نت — افتحه في أي متصفح على تليفونك.</p>
+
+    <div class="field">
+      <div class="flabel">الوضع</div>
+      <div class="seg" id="modeSeg">
+        <button type="button" data-v="exam" class="on">امتحن نفسي<span>30 ثانية لكل سؤال ودرجة في الآخر</span></button>
+        <button type="button" data-v="browse">تصفح<span>من غير وقت، تقلب براحتك وتشوف الإجابة وقت ما تحب</span></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="flabel">ترتيب الأسئلة</div>
+      <div class="seg" id="orderSeg">
+        <button type="button" data-v="shuffle" class="on">عشوائي<span>ترتيب جديد كل مرة</span></button>
+        <button type="button" data-v="file">الترتيب العادي<span>من 1 لـ 191 زي الملف</span></button>
+      </div>
+    </div>
+
+    <button class="btn" id="startBtn" type="button">ابدأ</button>
+    <p class="note">الاختيارات جوه كل سؤال بتتقلب في كل الحالات. بيشتغل من غير نت.</p>
   </section>
 
   <section id="quiz" class="hidden">
     <div class="card">
       <div class="top">
         <div>سؤال <b id="progress">1 / 191</b></div>
-        <div>صح: <b id="scoreNow">0</b></div>
+        <div id="statWrap">صح: <b id="stat">0</b></div>
       </div>
       <div class="track"><div id="pbar"></div></div>
-      <div class="timerrow">
+      <div class="timerrow" id="timerRow">
         <div class="tnum" id="secs">30</div>
         <div class="tbarwrap"><div id="bar"></div></div>
       </div>
@@ -127,7 +166,12 @@
       <h2 id="stem"></h2>
       <div id="opts"></div>
       <div id="fb" class="fb hidden"></div>
-      <button class="btn hidden" id="nextBtn" type="button">التالي ←</button>
+      <button class="btn ghost hidden" id="revealBtn" type="button">اعرض الإجابة</button>
+      <div class="nav">
+        <button class="navbtn" id="prevBtn" type="button">السابق</button>
+        <button class="navbtn mid" id="gridBtn" type="button">الأسئلة</button>
+        <button class="navbtn" id="nextBtn" type="button">التالي</button>
+      </div>
     </div>
   </section>
 
@@ -138,12 +182,22 @@
         <div class="scoreof">من <span id="endTotal">191</span> سؤال</div>
         <div class="pct" id="endPct">0%</div>
         <div class="verdict" id="verdict"></div>
+        <div class="statline" id="endStats"></div>
       </div>
       <div class="wronghead">الأسئلة اللي غلطت فيها <span id="wrongCount">0</span></div>
       <div id="wrongList"></div>
-      <div style="margin-top:16px"><button class="btn" id="againBtn" type="button">ابدأ من جديد (ترتيب جديد)</button></div>
+      <div style="margin-top:16px"><button class="btn" id="againBtn" type="button">ابدأ من جديد</button></div>
     </div>
   </section>
+
+  <div id="sheet" class="sheet hidden">
+    <div class="sheetcard">
+      <div class="sheethead"><span>روح لسؤال</span><button type="button" id="closeSheet">قفل</button></div>
+      <div class="legend"><span><i style="background:#e7f7ec;border:1px solid #16a34a"></i>صح</span><span><i style="background:#fdecec;border:1px solid #dc2626"></i>غلط</span><span><i style="background:#eef4f6;border:1px solid #9fb6bf"></i>شفتها</span><span><i style="background:#f7fafb;border:1px solid #dde8ec"></i>لسه</span></div>
+      <div class="grid" id="grid"></div>
+      <div style="margin-top:12px"><button class="btn small" id="finishBtn" type="button">شوف النتيجة</button></div>
+    </div>
+  </div>
 
 </div>
 <script>
@@ -151,25 +205,37 @@ var DATA = [{"n":1,"s":"WHO defines mental health as:","sec":"Mental Health","o"
 var QTIME = 30;
 
 function $(id){return document.getElementById(id);}
-function hasArabic(s){return /[\u0600-\u06FF]/.test(s);}
+function hasArabic(s){return /[\u0600-\u06FF]/.test(s||'');}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
-var run=[], idx=0, score=0, wrong=[], tickId=null, advanceId=null, answered=false, deadline=0, runId=0;
+var mode='exam', order='shuffle';
+var run=[], qs=[], idx=0;
+var timerId=null, running=false, deadline=0, advanceId=null, sheetOpen=false;
 
 function buildRun(){
-  var out = DATA.map(function(q){
+  var list = DATA.slice();
+  if(order==='shuffle'){ shuffle(list); }
+  else { list.sort(function(a,b){return a.n-b.n;}); }
+  return list.map(function(q){
     var opts = q.o.map(function(t,i){return {t:t, ok:(i===q.c)};});
     shuffle(opts);
-    return {stem:q.s, sec:q.sec, num:q.n, opts:opts, correct:q.o[q.c]};
+    return {num:q.n, stem:q.s, sec:q.sec, opts:opts, correct:q.o[q.c]};
   });
-  return shuffle(out);
 }
 
+function correctIndex(q){
+  for(var i=0;i<q.opts.length;i++){ if(q.opts[i].ok) return i; }
+  return -1;
+}
+function scoreCount(){var n=0;for(var i=0;i<qs.length;i++){if(qs[i].status==='correct')n++;}return n;}
+function answeredCount(){var n=0;for(var i=0;i<qs.length;i++){var s=qs[i];if(s.status!=='un'||s.picked!=null)n++;}return n;}
+
 function startRun(){
-  runId++;
-  clearInterval(tickId); clearTimeout(advanceId);
   run = buildRun();
-  idx = 0; score = 0; wrong = [];
+  idx = 0;
+  qs = run.map(function(){return {status:'un', picked:null, left:QTIME*1000};});
+  sheetOpen = false;
+  $('sheet').classList.add('hidden');
   $('start').classList.add('hidden');
   $('end').classList.add('hidden');
   $('quiz').classList.remove('hidden');
@@ -178,20 +244,20 @@ function startRun(){
 }
 
 function render(){
-  answered = false;
-  clearTimeout(advanceId);
-  var q = run[idx];
+  var q = run[idx], st = qs[idx];
   $('progress').textContent = (idx+1) + ' / ' + run.length;
-  $('scoreNow').textContent = score;
-  $('pbar').style.width = (idx / run.length * 100) + '%';
+  $('statWrap').innerHTML = (mode==='exam' ? 'صح: <b id="stat">'+scoreCount()+'</b>' : 'جاوبت: <b id="stat">'+answeredCount()+'</b>');
+  $('pbar').style.width = (answeredCount()/run.length*100) + '%';
   $('sec').textContent = q.sec || '';
   var stem = $('stem');
   stem.textContent = q.stem;
   stem.className = hasArabic(q.stem) ? 'ar' : '';
 
+  var revealed = (st.status!=='un');
+  var ci = correctIndex(q);
   var box = $('opts');
   box.innerHTML = '';
-  q.opts.forEach(function(o, i){
+  q.opts.forEach(function(o,i){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'opt';
@@ -199,139 +265,239 @@ function render(){
     sp.className = 'opt-text' + (hasArabic(o.t) ? ' ar' : '');
     sp.textContent = o.t;
     b.appendChild(sp);
-    b.addEventListener('click', function(){ choose(i); });
+    if (st.picked === i && !revealed) b.classList.add('sel');
+    if (revealed){
+      b.classList.add('locked');
+      if (i === ci) b.classList.add('correct');
+      else if (st.picked === i) b.classList.add('wrong');
+    }
+    b.addEventListener('click', function(){ pick(i); });
     box.appendChild(b);
   });
 
   var fb = $('fb');
   fb.className = 'fb hidden';
   fb.textContent = '';
-  $('nextBtn').classList.add('hidden');
+  function addAns(prefix){
+    var a = document.createElement('span');
+    a.className = 'ans' + (hasArabic(q.correct) ? ' ar' : '');
+    a.textContent = prefix + q.correct;
+    fb.appendChild(a);
+  }
+  if (st.status === 'correct'){ fb.className='fb ok'; fb.textContent='صح ✓'; }
+  else if (st.status === 'wrong'){ fb.className='fb no'; fb.textContent='غلط ✗'; addAns('الصح: '); }
+  else if (st.status === 'timeout'){ fb.className='fb no'; fb.textContent='الوقت خلص'; addAns('الصح: '); }
+  else if (st.status === 'revealed'){ fb.className='fb ok'; fb.textContent='الإجابة الصح'; addAns(''); }
+
+  $('revealBtn').classList.toggle('hidden', !(mode==='browse' && st.status==='un'));
+  $('timerRow').classList.toggle('hidden', !(mode==='exam' && st.status==='un'));
+  $('prevBtn').disabled = (idx===0);
+  $('nextBtn').disabled = false;
+  $('nextBtn').textContent = (idx===run.length-1) ? 'النتيجة' : 'التالي';
+  $('nextBtn').classList.toggle('mid', idx===run.length-1);
   startTimer();
 }
 
+function paintTimer(ms){
+  var bar=$('bar'), num=$('secs');
+  if(!bar||!num) return;
+  bar.style.width = (ms/(QTIME*1000)*100) + '%';
+  num.textContent = Math.ceil(ms/1000);
+  if (ms <= 10000){ bar.style.background='#dc2626'; num.style.color='#dc2626'; }
+  else if (ms <= 20000){ bar.style.background='#e08a00'; num.style.color='#b06d00'; }
+  else { bar.style.background='#0e7c86'; num.style.color='#0e7c86'; }
+}
+
 function startTimer(){
-  var bar = $('bar'), num = $('secs');
-  deadline = Date.now() + QTIME*1000;
-  bar.style.width = '100%';
-  bar.style.background = '#0e7c86';
-  num.textContent = QTIME;
-  num.style.color = '#0e7c86';
-  clearInterval(tickId);
-  var myRun = runId;
-  tickId = setInterval(function(){
-    if (myRun !== runId) { clearInterval(tickId); return; }
-    var left = deadline - Date.now();
-    if (left < 0) left = 0;
-    bar.style.width = (left/(QTIME*1000)*100) + '%';
-    num.textContent = Math.ceil(left/1000);
-    if (left <= 10000){ bar.style.background = '#dc2626'; num.style.color = '#dc2626'; }
-    else if (left <= 20000){ bar.style.background = '#e08a00'; num.style.color = '#b06d00'; }
-    if (left <= 0){ clearInterval(tickId); timeUp(); }
-  }, 100);
+  stopTimer();
+  var st = qs[idx];
+  if (mode!=='exam' || st.status!=='un' || sheetOpen) return;
+  if (st.left <= 0) st.left = QTIME*1000;
+  deadline = Date.now() + st.left;
+  running = true;
+  paintTimer(st.left);
+  timerId = setInterval(tick, 100);
 }
 
-function lockOptions(){
-  var btns = $('opts').querySelectorAll('.opt');
-  for (var i=0;i<btns.length;i++){ btns[i].classList.add('locked'); }
-  return btns;
+function tick(){
+  var left = deadline - Date.now();
+  if (left < 0) left = 0;
+  var st = qs[idx];
+  if (st && st.status==='un') st.left = left;
+  paintTimer(left);
+  if (left <= 0){ stopTimer(); timeUp(); }
 }
 
-function choose(i){
-  if (answered) return;
-  answered = true;
-  clearInterval(tickId);
-  var q = run[idx];
-  var btns = lockOptions();
-  var ci = -1;
-  for (var k=0;k<q.opts.length;k++){ if (q.opts[k].ok) ci = k; }
-  btns[ci].classList.add('correct');
-  var ok = q.opts[i].ok;
-  var fb = $('fb');
-  if (ok){
-    score++;
-    $('scoreNow').textContent = score;
-    fb.className = 'fb ok';
-    fb.textContent = 'صح ✓';
+function stopTimer(){
+  if (!running) return;
+  clearInterval(timerId); timerId = null;
+  var st = qs[idx];
+  if (st && st.status==='un') st.left = Math.max(0, deadline - Date.now());
+  running = false;
+}
+
+function pick(i){
+  var st = qs[idx], q = run[idx];
+  if (st.status !== 'un') return;
+  if (mode === 'exam'){
+    stopTimer();
+    st.picked = i;
+    st.status = q.opts[i].ok ? 'correct' : 'wrong';
+    render();
+    autoAdvance(st.status==='correct' ? 1100 : 2500);
   } else {
-    btns[i].classList.add('wrong');
-    fb.className = 'fb no';
-    fb.textContent = 'غلط ✗';
-    var a = document.createElement('span');
-    a.className = 'ans' + (hasArabic(q.correct) ? ' ar' : '');
-    a.textContent = 'الصح: ' + q.correct;
-    fb.appendChild(a);
-    wrong.push({n: q.num, stem: q.stem, your: q.opts[i].t, correct: q.correct, timeout:false});
+    st.picked = i;
+    render();
   }
-  $('nextBtn').classList.remove('hidden');
-  advanceId = setTimeout(next, ok ? 1100 : 2500);
 }
 
-function timeUp(){
-  if (answered) return;
-  answered = true;
-  var q = run[idx];
-  var btns = lockOptions();
-  var ci = -1;
-  for (var k=0;k<q.opts.length;k++){ if (q.opts[k].ok) ci = k; }
-  btns[ci].classList.add('correct');
-  var fb = $('fb');
-  fb.className = 'fb no';
-  fb.textContent = 'الوقت خلص';
-  var a = document.createElement('span');
-  a.className = 'ans' + (hasArabic(q.correct) ? ' ar' : '');
-  a.textContent = 'الصح: ' + q.correct;
-  fb.appendChild(a);
-  wrong.push({n: q.num, stem: q.stem, your: null, correct: q.correct, timeout:true});
-  $('nextBtn').classList.remove('hidden');
-  advanceId = setTimeout(next, 2500);
-}
-
-function next(){
-  clearTimeout(advanceId);
-  if (!answered) return;
-  idx++;
-  if (idx >= run.length){ finish(); return; }
+function reveal(){
+  var st = qs[idx], q = run[idx];
+  if (st.status !== 'un') return;
+  if (st.picked != null) st.status = q.opts[st.picked].ok ? 'correct' : 'wrong';
+  else st.status = 'revealed';
   render();
 }
 
+function timeUp(){
+  var st = qs[idx];
+  if (st.status !== 'un') return;
+  st.status = 'timeout';
+  st.left = 0;
+  render();
+  autoAdvance(2500);
+}
+
+function nextUnanswered(){
+  for (var i=idx+1;i<run.length;i++){ if (qs[i].status==='un') return i; }
+  for (var j=0;j<run.length;j++){ if (qs[j].status==='un') return j; }
+  return -1;
+}
+
+function autoAdvance(delay){
+  clearTimeout(advanceId);
+  advanceId = setTimeout(function(){
+    advanceId = null;
+    var n = nextUnanswered();
+    if (n === -1){ finish(); return; }
+    stopTimer();
+    idx = n;
+    render();
+  }, delay);
+}
+
+function goTo(i){
+  if (i < 0 || i >= run.length) return;
+  clearTimeout(advanceId); advanceId = null;
+  stopTimer();
+  idx = i;
+  render();
+  window.scrollTo(0,0);
+}
+
+function openSheet(){
+  stopTimer();
+  sheetOpen = true;
+  buildGrid();
+  $('sheet').classList.remove('hidden');
+  var cur = $('grid').children[idx];
+  if (cur && cur.scrollIntoView) cur.scrollIntoView({block:'center'});
+}
+
+function closeSheet(){
+  sheetOpen = false;
+  $('sheet').classList.add('hidden');
+  render();
+}
+
+function buildGrid(){
+  var g = $('grid');
+  g.innerHTML = '';
+  for (var i=0;i<run.length;i++){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = i+1;
+    var st = qs[i];
+    if (st.status === 'correct') b.className = 'c';
+    else if (st.status === 'wrong' || st.status === 'timeout') b.className = 'w';
+    else if (st.status === 'revealed') b.className = 'r';
+    if (i === idx) b.className += ' cur';
+    b.setAttribute('data-i', i);
+    b.addEventListener('click', function(e){
+      var n = parseInt(this.getAttribute('data-i'), 10);
+      closeSheet();
+      goTo(n);
+    });
+    g.appendChild(b);
+  }
+}
+
 function finish(){
-  clearInterval(tickId); clearTimeout(advanceId);
+  stopTimer();
+  clearTimeout(advanceId); advanceId = null;
+  sheetOpen = false;
+  $('sheet').classList.add('hidden');
+
+  var correct=0, wrong=0, timeout=0, revealed=0, un=0;
+  qs.forEach(function(st){
+    if (st.status==='correct') correct++;
+    else if (st.status==='wrong') wrong++;
+    else if (st.status==='timeout') timeout++;
+    else if (st.status==='revealed') revealed++;
+    else un++;
+  });
+
   $('quiz').classList.add('hidden');
   $('end').classList.remove('hidden');
-  $('endScore').textContent = score;
+  $('endScore').textContent = correct;
   $('endTotal').textContent = run.length;
-  var pct = Math.round(score / run.length * 1000)/10;
+  var pct = Math.round(correct/run.length*1000)/10;
   $('endPct').textContent = pct + '%';
+
   var v;
-  if (score === run.length) v = 'كله صح، مفيش ولا غلطة';
+  if (mode === 'browse'){ v = 'خلصت التصفح — راجع اللي غلطت فيه'; }
+  else if (correct === run.length) v = 'كله صح، مفيش ولا غلطة';
   else if (pct >= 85) v = 'ممتاز';
   else if (pct >= 70) v = 'كويس، بس فيه كام حاجة ترجعلها';
   else if (pct >= 50) v = 'محتاج مراجعة';
   else v = 'راجع المحاضرات تاني وارجع جرب';
   $('verdict').textContent = v;
-  $('wrongCount').textContent = wrong.length;
+
+  var s = 'صح ' + correct;
+  s += ' • غلط ' + wrong;
+  if (mode === 'exam') s += ' • وقت خلص ' + timeout;
+  else s += ' • شفت إجابتها ' + revealed;
+  s += ' • لسه ' + un;
+  $('endStats').textContent = s;
+
+  var missed = [];
+  for (var i=0;i<run.length;i++){
+    if (qs[i].status==='wrong' || qs[i].status==='timeout'){
+      missed.push({num: run[i].num, stem: run[i].stem, your: qs[i].picked!=null ? run[i].opts[qs[i].picked].t : null,
+                   correct: run[i].correct, timeout: qs[i].status==='timeout'});
+    }
+  }
+  $('wrongCount').textContent = missed.length;
 
   var list = $('wrongList');
   list.innerHTML = '';
-  if (wrong.length === 0){
+  if (missed.length === 0){
     var e = document.createElement('div');
     e.className = 'empty';
     e.textContent = 'مفيش ولا سؤال غلط';
     list.appendChild(e);
   } else {
-    wrong.forEach(function(w){
-      var d = document.createElement('div');
-      d.className = 'witem';
-      var n = document.createElement('div'); n.className='wnum'; n.textContent = 'سؤال رقم ' + w.n + ' في الملف';
-      var s = document.createElement('div'); s.className = 'wstem' + (hasArabic(w.stem)?' ar':''); s.textContent = w.stem;
-      var y = document.createElement('div'); y.className = 'wline y' + (hasArabic(w.your||'')?' ar':'');
+    missed.forEach(function(w){
+      var d = document.createElement('div'); d.className='witem';
+      var n = document.createElement('div'); n.className='wnum'; n.textContent = 'سؤال رقم ' + w.num + ' في الملف';
+      var st = document.createElement('div'); st.className='wstem' + (hasArabic(w.stem)?' ar':''); st.textContent = w.stem;
+      var y = document.createElement('div'); y.className='wline y' + (hasArabic(w.your||'')?' ar':'');
       var ys = document.createElement('span'); ys.textContent = w.timeout ? 'إجابتك: الوقت خلص' : ('إجابتك: ' + w.your);
       y.appendChild(ys);
-      var c = document.createElement('div'); c.className = 'wline c' + (hasArabic(w.correct)?' ar':'');
+      var c = document.createElement('div'); c.className='wline c' + (hasArabic(w.correct)?' ar':'');
       var cs = document.createElement('span'); cs.textContent = 'الصح: ' + w.correct;
       c.appendChild(cs);
-      d.appendChild(n); d.appendChild(s); d.appendChild(y); d.appendChild(c);
+      d.appendChild(n); d.appendChild(st); d.appendChild(y); d.appendChild(c);
       list.appendChild(d);
     });
   }
@@ -339,8 +505,37 @@ function finish(){
 }
 
 $('startBtn').addEventListener('click', startRun);
-$('againBtn').addEventListener('click', startRun);
-$('nextBtn').addEventListener('click', function(){ if (answered) { clearTimeout(advanceId); next(); } });
+$('againBtn').addEventListener('click', function(){
+  $('end').classList.add('hidden');
+  $('quiz').classList.add('hidden');
+  $('start').classList.remove('hidden');
+  window.scrollTo(0,0);
+});
+$('prevBtn').addEventListener('click', function(){ goTo(idx-1); });
+$('nextBtn').addEventListener('click', function(){
+  if (idx === run.length-1){ finish(); return; }
+  goTo(idx+1);
+});
+$('gridBtn').addEventListener('click', openSheet);
+$('closeSheet').addEventListener('click', closeSheet);
+$('finishBtn').addEventListener('click', finish);
+$('revealBtn').addEventListener('click', reveal);
+$('sheet').addEventListener('click', function(e){ if (e.target === this) closeSheet(); });
+
+Array.prototype.forEach.call(document.querySelectorAll('#modeSeg button'), function(b){
+  b.addEventListener('click', function(){
+    mode = this.getAttribute('data-v');
+    Array.prototype.forEach.call(document.querySelectorAll('#modeSeg button'), function(x){ x.classList.remove('on'); });
+    this.classList.add('on');
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll('#orderSeg button'), function(b){
+  b.addEventListener('click', function(){
+    order = this.getAttribute('data-v');
+    Array.prototype.forEach.call(document.querySelectorAll('#orderSeg button'), function(x){ x.classList.remove('on'); });
+    this.classList.add('on');
+  });
+});
 </script>
 </body>
 </html>
